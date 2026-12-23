@@ -9,6 +9,7 @@ const tier = (id, name, repeat, gear) => ({
   gear: { count: gear[0], weight: gear[1] },
 });
 
+// Read from the GetFlix client's own draw table, December 2026.
 export const MACHINES = [
   {
     id: 'mega',
@@ -16,35 +17,22 @@ export const MACHINES = [
     about: '100 prizes',
     price5: 800,
     tiers: [
-      tier('gold', 'Gold', [0, 0], [40, 70]),
-      tier('red', 'Red', [8, 80], [32, 80]),
-      tier('green', 'Green', [20, 200], [0, 0]),
+      tier('gold', 'Gold', [0, 0], [40, 250]),
+      tier('red', 'Red', [8, 300], [32, 300]),
+      tier('green', 'Green', [20, 350], [0, 0]),
     ],
   },
   {
     id: 'standard',
     name: 'Standard draw',
-    about: '20 prizes, 3 of them materials',
-    price5: 1200,
+    about: '20 prizes, 12 of them gear',
+    price5: 800,
     tiers: [
-      tier('gold', 'Gold', [0, 0], [4, 200]),
+      tier('gold', 'Gold', [0, 0], [4, 250]),
       tier('red', 'Red', [0, 0], [4, 300]),
-      tier('green', 'Green', [0, 0], [4, 600]),
-      tier('blue', 'Blue', [0, 0], [4, 800]),
-      tier('grey', 'Grey', [3, 500], [1, 900]),
-    ],
-  },
-  {
-    id: 'standard2',
-    name: 'Standard draw, 2 materials',
-    about: '20 prizes, 2 of them materials',
-    price5: 1200,
-    tiers: [
-      tier('gold', 'Gold', [0, 0], [4, 200]),
-      tier('red', 'Red', [0, 0], [4, 300]),
-      tier('green', 'Green', [0, 0], [4, 600]),
-      tier('blue', 'Blue', [0, 0], [4, 800]),
-      tier('grey', 'Grey', [2, 300], [2, 900]),
+      tier('green', 'Green', [0, 0], [4, 350]),
+      tier('blue', 'Blue', [4, 400], [0, 0]),
+      tier('grey', 'Grey', [4, 400], [0, 0]),
     ],
   },
 ];

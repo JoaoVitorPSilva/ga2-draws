@@ -16,12 +16,12 @@ Every prize has a weight. The chance of a prize is its weight divided by the wei
 
 | | Gold | Red | Green | Blue | Grey |
 |---|---|---|---|---|---|
-| Mega | 40 gear, 70 each | 32 gear + 8 materials, 80 each | 20 items, 200 each | | |
-| Standard | 4 gear, 200 each | 4 gear, 300 each | 4 gear, 600 each | 4 gear, 800 each | 1 gear at 900 + 3 materials at 500 |
+| Mega | 40 gear, 250 each | 32 gear + 8 materials, 300 each | 20 items, 350 each | | |
+| Standard | 4 gear, 250 each | 4 gear, 300 each | 4 gear, 350 each | 4 items, 400 each | 4 items, 400 each |
 
-Gear you own leaves the machine, even between the draws of the same x5. Materials and other items stay. That is why the Mega gets worse for gold as you collect it, and a standard draw gets better as you collect everything else.
+Gear you own leaves the machine, even between the draws of the same x5. Materials and other items stay. That is why the Mega gets worse for gold as you collect it, and a standard draw gets better for gold as you collect its red and green gear.
 
-The results are exact, and the tests compare them with a separate simulation. The weights come from the 2024 game data, so the live server may use other numbers.
+The results are exact, and the tests compare them with a separate simulation. The weights come from the draw table in the GetFlix game files (December 2026), and the server can change them.
 
 ## Run it
 

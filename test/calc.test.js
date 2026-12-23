@@ -2,21 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MACHINES, drawsUntil, manyDraws, nextDraw } from '../calc.js';
 
-const [mega, standard, standard2] = MACHINES;
+const [mega, standard] = MACHINES;
 const near = (actual, expected, margin, label) =>
   assert.ok(Math.abs(actual - expected) <= margin, `${label}: got ${actual}, expected ${expected}`);
 
 test('prize counts match the machines', () => {
   const count = (m) => m.tiers.reduce((n, t) => n + t.repeat.count + t.gear.count, 0);
-  assert.deepEqual(MACHINES.map(count), [100, 20, 20]);
+  assert.deepEqual(MACHINES.map(count), [100, 20]);
 });
 
-test('known gold odds', () => {
-  near(nextDraw(mega, [0, 0, 0])[0].any, 0.28, 1e-9, 'fresh Mega');
-  near(nextDraw(mega, [25, 20, 0])[0].any, 0.158, 0.0005, 'Mega with 25 gold and 20 red');
-  near(nextDraw(standard, [0, 0, 0, 0, 0])[0].any, 0.08, 1e-9, 'fresh standard');
-  near(nextDraw(standard, [0, 4, 4, 4, 1])[0].any, 0.348, 0.0005, 'standard, only gold left');
-  near(nextDraw(standard2, [0, 4, 4, 4, 2])[0].any, 0.571, 0.0005, 'standard with 2 materials, only gold left');
+test('known gold odds, worked out by hand', () => {
+  near(nextDraw(mega, [0, 0, 0])[0].any, 10000 / 29000, 1e-12, 'fresh Mega');
+  near(nextDraw(mega, [25, 20, 0])[0].any, 3750 / 16750, 1e-12, 'Mega with 25 gold and 20 red');
+  near(nextDraw(standard, [0, 0, 0, 0, 0])[0].any, 1000 / 6800, 1e-12, 'fresh standard');
+  near(nextDraw(standard, [0, 4, 4, 0, 0])[0].any, 1000 / 4200, 1e-12, 'standard, all red and green owned');
 });
 
 test('one draw agrees with the next draw', () => {
@@ -62,8 +61,8 @@ function simulate(machine, owned, draws, runs) {
   return { hits: hits.map((h) => h / runs), gained: gained.map((g) => g / runs), untilGold: waited / runs };
 }
 
-for (const [machine, owned, draws] of [[mega, [25, 20, 0], 10], [standard, [1, 1, 2, 3, 0], 10], [standard2, [0, 0, 0, 0, 0], 5]]) {
-  test(`${machine.name} agrees with a simulation`, () => {
+for (const [machine, owned, draws] of [[mega, [25, 20, 0], 10], [standard, [1, 1, 2, 0, 0], 10], [standard, [0, 0, 0, 0, 0], 5]]) {
+  test(`${machine.name}, ${draws} draws, agrees with a simulation`, () => {
     const exact = manyDraws(machine, owned, draws);
     const sim = simulate(machine, owned, draws, 40000);
     exact.forEach((e, i) => {

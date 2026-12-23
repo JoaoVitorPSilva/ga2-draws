@@ -33,15 +33,17 @@ function load() {
       const marked = saved.owned?.[m.id]?.[t.id];
       return new Set((Array.isArray(marked) ? marked : []).filter((n) => Number.isInteger(n) && n >= 0 && n < t.gear.count));
     });
-    const price = saved.prices?.[m.id];
+    const price = saved.coins?.[m.id];
     state.prices[m.id] = Number.isFinite(price) && price >= 0 ? price : m.price5;
   }
 }
 function save() {
   const owned = Object.fromEntries(MACHINES.map((m) =>
     [m.id, Object.fromEntries(m.tiers.map((t, i) => [t.id, [...state.owned[m.id][i]]]))]));
+  // Only prices you changed are kept, so a new default still reaches you.
+  const coins = Object.fromEntries(MACHINES.filter((m) => state.prices[m.id] !== m.price5).map((m) => [m.id, state.prices[m.id]]));
   try {
-    localStorage.setItem(STORE, JSON.stringify({ machine: state.machine.id, times: state.times, owned, prices: state.prices }));
+    localStorage.setItem(STORE, JSON.stringify({ machine: state.machine.id, times: state.times, owned, coins }));
   } catch { /* private window: works, just isn't remembered */ }
 }
 
