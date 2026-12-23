@@ -1,0 +1,6 @@
+{
+  "name": "ga2-draws",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
