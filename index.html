@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA2 lucky draw odds</title>
+<meta name="description" content="Mark the gear you already have and see your real chance of gold, red and green in the GetAmped2 lucky draws.">
+<link rel="icon" href="icons/gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>GA2 lucky draw odds</h1>
+  <a href="https://joaovitorpsilva.github.io/ga2-synthesis/">Synthesis odds</a>
+</header>
+
+<div class="machines" id="machines" role="group" aria-label="Machine"></div>
+
+<main>
+  <section class="list" aria-labelledby="list-title">
+    <div class="row">
+      <h2 id="list-title">What do you have already?</h2>
+      <button type="button" class="button" id="clear">Clear</button>
+    </div>
+    <p>Tap a capsule for each piece of gear you own. It doesn't matter which one, only how many.</p>
+    <div id="tiers"></div>
+  </section>
+
+  <div class="odds">
+    <section aria-labelledby="next-title">
+      <h2 id="next-title">Your next draw</h2>
+      <div class="share" id="share" aria-hidden="true"></div>
+      <ul class="next" id="next"></ul>
+    </section>
+
+    <section aria-labelledby="many-title">
+      <h2 id="many-title">If you draw more</h2>
+      <div class="row wrap">
+        <div class="times" id="times" role="group" aria-label="How many draws"></div>
+        <label>Coins for 5 draws <input type="number" id="price" min="0" max="99999" step="50" inputmode="numeric"></label>
+      </div>
+      <p id="cost"></p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Tier</th><th scope="col">At least one</th><th scope="col">New gear, on average</th><th scope="col">One piece you want</th></tr></thead>
+        <tbody id="many"></tbody>
+      </table></div>
+      <p id="until"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Gear you own leaves the machine, so every new piece changes the odds of the next draw, even inside the same 5 draws. Materials and other items you can win twice never leave.</p>
+  <p>The odds come from the 2024 game data. The live server may use other numbers: its own win counters hint that gold could be a little rarer than shown here. There is no pity, and the time of day doesn't matter.</p>
+  <p>Fan-made, not affiliated with GetAmped2 or its publishers. Capsule pictures belong to their owners.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* Dressed like the game's lucky draw screen: lime wall, dark item list, orange draw buttons. */
+:root {
+  --lime: #a4c92f;
+  --lime-dark: #93b826;
+  --panel: #37430f;
+  --panel-deep: #28310a;
+  --edge: #151a04;
+  --tile: #b8642a;
+  --paper: #fbfdf0;
+  --orange: #ff8c1a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--edge);
+  background: var(--lime) repeating-linear-gradient(135deg, var(--lime) 0 90px, var(--lime-dark) 90px 150px) fixed;
+  font: 500 16px/1.45 "M PLUS Rounded 1c", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, h2, h3, th { font-weight: 800; }
+h1 { font-size: clamp(1.625rem, 1.2rem + 2vw, 2.375rem); font-weight: 900; line-height: 1.1; color: #fff; -webkit-text-stroke: 6px var(--edge); paint-order: stroke fill; }
+h2 { font-size: 1.375rem; line-height: 1.2; }
+h3 { font-size: 1.0625rem; }
+img { image-rendering: pixelated; display: block; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+:focus-visible { outline: 3px solid var(--edge); outline-offset: 2px; box-shadow: 0 0 0 7px #fff; }
+a { color: inherit; font-weight: 800; text-underline-offset: 4px; }
+
+.gold { --type: #f5a800; }
+.red { --type: #dc3a35; }
+.green { --type: #3fa653; }
+.blue { --type: #2b6fe0; }
+.grey { --type: #7b7f78; }
+
+.top, .machines, main, footer { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 26px 16px; }
+.machines { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.machines button { padding: 8px 18px; text-align: left; line-height: 1.25; background: var(--paper); border: 3px solid var(--edge); border-radius: 10px; }
+.machines small { display: block; font-size: .875rem; }
+.machines button[aria-pressed="true"] { background: var(--edge); color: #fff; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wrap { flex-wrap: wrap; }
+
+.list { display: grid; gap: 12px; padding: 20px; color: #fff; background: linear-gradient(var(--panel), var(--panel-deep)); border: 4px solid var(--edge); border-radius: 12px; }
+.list :focus-visible { outline-color: #fff; box-shadow: none; }
+.button { min-height: 40px; padding: 4px 16px; border: 2px solid #fff; border-radius: 8px; background: none; font-weight: 800; }
+#tiers { display: grid; gap: 12px; }
+.tier { padding: 10px; border: 3px solid var(--type); border-radius: 10px; background: rgb(0 0 0 / .25); }
+.tier p { margin-top: 8px; font-size: .875rem; }
+.tier-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.stepper { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stepper output { min-width: 5em; text-align: center; }
+.stepper button { width: 44px; height: 40px; border: 0; border-radius: 8px; background: #fff; color: var(--edge); font-size: 1.375rem; font-weight: 900; line-height: 1; }
+.capsules { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.capsules button, .item { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 5px; background: var(--tile); }
+.capsules img { max-width: 88%; height: auto; }
+.item { background: #8d918a; }
+.capsules button:hover { box-shadow: 0 0 0 3px #fff; }
+.capsules button[aria-pressed="true"] { background: #6b3a17; }
+.capsules button[aria-pressed="true"] img { opacity: .35; }
+.capsules button[aria-pressed="true"]::after {
+  content: "GET";
+  position: absolute;
+  inset: 8% -4%;
+  display: grid;
+  place-items: center;
+  font-size: .6875rem;
+  font-weight: 900;
+  color: #7a1c00;
+  background: #ffdf2e;
+  clip-path: polygon(50% 0, 60% 17%, 77% 6%, 79% 25%, 98% 24%, 88% 42%, 100% 55%, 84% 64%, 88% 84%, 68% 80%, 58% 100%, 45% 83%, 27% 96%, 24% 76%, 4% 78%, 14% 60%, 0 46%, 17% 36%, 10% 16%, 31% 20%);
+}
+
+.odds { display: grid; gap: 24px; }
+.odds section { display: grid; gap: 14px; padding: 20px; background: var(--paper); border: 4px solid var(--edge); border-radius: 12px; }
+.share { display: flex; height: 26px; overflow: hidden; border: 3px solid var(--edge); border-radius: 8px; }
+.share span { flex: 0 1 0; background: var(--type); transition: flex-grow .25s; }
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 18px; }
+.next li { display: flex; align-items: center; gap: 12px; }
+.next img { flex: none; }
+.next div > * { display: block; }
+.next span { font-weight: 800; line-height: 1.2; }
+.next b { font-size: 2.125rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.next small { font-size: .875rem; line-height: 1.3; }
+
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.times button { width: 56px; height: 56px; border: 4px solid var(--edge); border-radius: 50%; background: #dfe5c8; font-weight: 900; }
+.times button[aria-pressed="true"] { background: linear-gradient(#ffb04a 50%, var(--orange) 50%); box-shadow: inset 0 0 0 2px #fff; }
+label { font-weight: 800; }
+input { width: 92px; min-height: 44px; margin-left: 6px; padding: 4px 8px; border: 3px solid var(--edge); border-radius: 8px; background: #fff; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; text-align: right; }
+thead th { font-size: .875rem; line-height: 1.2; vertical-align: bottom; }
+th:first-child { text-align: left; padding-left: 0; }
+tbody tr { border-top: 2px solid #d5dcb8; }
+tbody th span { display: flex; align-items: center; gap: 8px; }
+tbody td { font-weight: 800; }
+#until { font-size: 1.0625rem; }
+
+footer { display: grid; gap: 6px; padding-block: 32px 44px; }
+footer p { max-width: 78ch; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .top, .machines, main, footer { padding-inline: 12px; }
+}
+@media (max-width: 560px) {
+  .list, .odds section { padding: 14px 12px; }
+  .capsules { gap: 3px; }
+  .capsules button[aria-pressed="true"]::after { font-size: .5625rem; }
+  .times button { width: 50px; height: 50px; }
+  th, td { padding: 7px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
